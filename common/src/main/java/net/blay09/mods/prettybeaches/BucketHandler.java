@@ -32,7 +32,7 @@ public class BucketHandler {
                 final BlockPos hitPos = BlockPos.containing(blockHitResult.getLocation());
                 mutPos.set(hitPos).move(facing);
                 FluidState fluidState = level.getFluidState(mutPos);
-                if (fluidState.getType() == Fluids.WATER || fluidState.getType() == Fluids.FLOWING_WATER) {
+                if (fluidState.getType() == Fluids.WATER) {
                     level.setBlock(hitPos, Blocks.WATER.defaultBlockState(), 11);
                     FloodingManager.scheduleForFlooding(level, hitPos, 0);
                     return InteractionEventResult.DEFAULT;

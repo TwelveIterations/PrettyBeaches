@@ -25,7 +25,7 @@ public class BreakBlockHandler {
             for (Direction facing : Direction.Plane.HORIZONTAL) {
                 mutPos.set(pos).move(facing);
                 FluidState fluidState = level.getFluidState(mutPos);
-                if (fluidState.getType() == Fluids.WATER || fluidState.getType() == Fluids.FLOWING_WATER) {
+                if (fluidState.getType() == Fluids.WATER) {
                     if (level instanceof Level actualLevel) {
                         Block.dropResources(state, actualLevel, pos, level.getBlockEntity(pos), player, player.getMainHandItem());
                     }

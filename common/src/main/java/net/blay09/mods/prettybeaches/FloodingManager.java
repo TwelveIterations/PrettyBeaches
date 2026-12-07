@@ -50,7 +50,7 @@ public class FloodingManager {
 
     private static void populateWater(LevelAccessor level, BlockPos pos, int depth) {
         FluidState sourceState = level.getFluidState(pos);
-        if (sourceState.createLegacyBlock().isAir() || sourceState.getType() == Fluids.WATER || sourceState.getType() == Fluids.FLOWING_WATER) {
+        if (sourceState.createLegacyBlock().isAir() || sourceState.getType() == Fluids.WATER) {
             level.setBlock(pos, Blocks.WATER.defaultBlockState(), 11);
             if (depth <= MAX_DEPTH && pos.getY() == level.getSeaLevel() - 1) {
                 BlockPos.MutableBlockPos mutPos = new BlockPos.MutableBlockPos();
